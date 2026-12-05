@@ -104,6 +104,51 @@ void testFormatCapabilityQueriesForUnknownFormatReturnFalse(void) {
     TEST_ASSERT_FALSE(hasLoc);
 }
 
+void testGetSortMetricValueReturnsSelectedMetric(void) {
+    RcnCountResultGroup result = {
+        .logicalLines = 1,
+        .codeLines = 2,
+        .physicalLines = 3,
+        .words = 4,
+        .characters = 5,
+        .sourceSize = 6,
+    };
+    TEST_ASSERT_EQUAL_INT(
+        0, getSortMetricValue(&result, RCN_OPT_SORT_NONE)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        1, getSortMetricValue(&result, RCN_OPT_SORT_LOGICAL_LINES)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        2, getSortMetricValue(&result, RCN_OPT_SORT_CODE_LINES)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        3, getSortMetricValue(&result, RCN_OPT_SORT_PHYSICAL_LINES)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        4, getSortMetricValue(&result, RCN_OPT_SORT_WORDS)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        5, getSortMetricValue(&result, RCN_OPT_SORT_CHARACTERS)
+    );
+    TEST_ASSERT_EQUAL_INT(
+        6, getSortMetricValue(&result, RCN_OPT_SORT_SOURCE_SIZE)
+    );
+}
+
+void testDetectSourceFormatWithNullFileReturnsUnsupported(void) {
+    RcnSourceFormatDetection detection = rcnDetectSourceFormat(NULL);
+    TEST_ASSERT_FALSE(detection.isSupportedFormat);
+}
+
+void testDetectSourceFormatWithNullNameReturnsUnsupported(void) {
+    RcnSourceFile file = {
+        .extension = "c",
+    };
+    RcnSourceFormatDetection detection = rcnDetectSourceFormat(&file);
+    TEST_ASSERT_FALSE(detection.isSupportedFormat);
+}
+
 // NOLINTEND(readability-magic-numbers)
 
 int main(void) {
@@ -120,5 +165,8 @@ int main(void) {
     RUN_TEST(testGetInlineSourceCommentStrForUnknownLangReturnsDefaultValue);
     RUN_TEST(testGetTextFormatLabelForUnknownFormatReturnsNull);
     RUN_TEST(testFormatCapabilityQueriesForUnknownFormatReturnFalse);
+    RUN_TEST(testGetSortMetricValueReturnsSelectedMetric);
+    RUN_TEST(testDetectSourceFormatWithNullFileReturnsUnsupported);
+    RUN_TEST(testDetectSourceFormatWithNullNameReturnsUnsupported);
     return UNITY_END();
 }

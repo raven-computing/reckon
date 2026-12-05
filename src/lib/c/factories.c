@@ -132,7 +132,7 @@ RcnCount getSortMetricValue(
         case RCN_OPT_SORT_SOURCE_SIZE:
             return result->sourceSize;
     }
-    assert(!"Unhandled RcnSortOption");
+    assert(!"Unhandled RcnSortOption"); // LCOV_EXCL_LINE
     return 0;
 }
 
