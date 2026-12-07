@@ -16,7 +16,7 @@ jobs:
         run: bash test.sh --check
 
   test:
-    name: '${{ matrix.os_label }}, ${{ matrix.c_compiler_label }}, ${{ matrix.build_type }}'
+    name: '${{ matrix.os_label }} (${{ matrix.arch_label }}), ${{ matrix.c_compiler_label }}, ${{ matrix.build_type }}'
     runs-on: ${{ matrix.os }}
     needs: test-checks
     timeout-minutes: 10
