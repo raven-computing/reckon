@@ -20,16 +20,28 @@ jobs:
       - name: 'Create Distribution Directory'
         run: mkdir -p build/dist
 
-      - name: 'Download Package (Linux)'
+      - name: 'Download Package (Linux, x86_64)'
         uses: actions/download-artifact@v7
         with:
-          name: reckon-package-Linux
+          name: reckon-package-Linux-x86_64
           path: build/dist
 
-      - name: 'Download Package (Windows)'
+      - name: 'Download Package (Linux, arm64)'
         uses: actions/download-artifact@v7
         with:
-          name: reckon-package-Windows
+          name: reckon-package-Linux-arm64
+          path: build/dist
+
+      - name: 'Download Package (Windows, x86_64)'
+        uses: actions/download-artifact@v7
+        with:
+          name: reckon-package-Windows-x86_64
+          path: build/dist
+
+      - name: 'Download Package (Windows, arm64)'
+        uses: actions/download-artifact@v7
+        with:
+          name: reckon-package-Windows-arm64
           path: build/dist
 
       - name: 'Create Release'

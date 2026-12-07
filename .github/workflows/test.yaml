@@ -24,50 +24,100 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Linux (GCC)
+          # Linux x86_64 (GCC)
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Release
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Debug
 
-          # Linux (Clang)
+          # Linux x86_64 (Clang)
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: clang
             c_compiler_label: Clang
             build_type: Release
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: clang
             c_compiler_label: Clang
             build_type: Debug
 
-          # Windows (MSVC)
+          # Linux arm64 (GCC)
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: gcc
+            c_compiler_label: GCC
+            build_type: Release
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: gcc
+            c_compiler_label: GCC
+            build_type: Debug
+
+          # Linux arm64 (Clang)
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: clang
+            c_compiler_label: Clang
+            build_type: Release
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: clang
+            c_compiler_label: Clang
+            build_type: Debug
+
+          # Windows x86_64 (MSVC)
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: msvc
             c_compiler_label: MSVC
             build_type: Release
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: msvc
             c_compiler_label: MSVC
             build_type: Debug
 
-          # Windows (GCC/MSYS2)
+          # Windows arm64 (MSVC)
+          - os: windows-11-arm
+            os_label: Windows
+            arch_label: arm64
+            c_compiler: msvc
+            c_compiler_label: MSVC
+            build_type: Release
+          - os: windows-11-arm
+            os_label: Windows
+            arch_label: arm64
+            c_compiler: msvc
+            c_compiler_label: MSVC
+            build_type: Debug
+
+          # Windows x86_64 (GCC/MSYS2)
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Release
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Debug
@@ -85,7 +135,7 @@ jobs:
       - name: 'Download Build Artifacts'
         uses: actions/download-artifact@v7
         with:
-          name: reckon-build-${{ matrix.os_label }}-${{ matrix.c_compiler_label }}-${{ matrix.build_type }}
+          name: reckon-build-${{ matrix.os_label }}-${{ matrix.arch_label }}-${{ matrix.c_compiler_label }}-${{ matrix.build_type }}
           path: build
 
       - name: 'Make Binaries Executable'
@@ -123,7 +173,7 @@ jobs:
       - name: 'Download Build Artifacts (Debug)'
         uses: actions/download-artifact@v7
         with:
-          name: reckon-build-Linux-Clang-Debug
+          name: reckon-build-Linux-x86_64-Clang-Debug
           path: build
 
       - name: 'Perform Static Code Analysis (Clang-Tidy)'
@@ -135,7 +185,7 @@ jobs:
       - name: 'Download Build Artifacts (Release)'
         uses: actions/download-artifact@v7
         with:
-          name: reckon-build-Linux-Clang-Release
+          name: reckon-build-Linux-x86_64-Clang-Release
           path: build
 
       - name: 'Perform Static Code Analysis (Clang-Tidy)'
@@ -150,12 +200,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Linux (GCC)
+          # Linux x86_64 (GCC)
           - os: ubuntu-latest
             os_label: Linux
             c_compiler: gcc
 
-          # Windows (MSVC)
+          # Windows x86_64 (MSVC)
           - os: windows-latest
             os_label: Windows
             c_compiler: msvc

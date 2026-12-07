@@ -31,21 +31,35 @@ jobs:
           retention-days: 1
 
   package:
-    name: '${{ matrix.os_label }}'
+    name: '${{ matrix.os_label }} (${{ matrix.arch_label }})'
     needs: build-docs
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Linux (GCC)
+          # Linux x86_64 (GCC)
           - os: ubuntu-22.04
             os_label: Linux
+            arch_label: x86_64
             c_compiler: gcc
 
-          # Windows (MSVC)
+          # Linux arm64 (GCC)
+          - os: ubuntu-22.04-arm
+            os_label: Linux-arm64
+            arch_label: arm64
+            c_compiler: gcc
+
+          # Windows x86_64 (MSVC)
           - os: windows-2022
             os_label: Windows
+            arch_label: x86_64
+            c_compiler: msvc
+
+          # Windows arm64 (MSVC)
+          - os: windows-11-arm
+            os_label: Windows-arm64
+            arch_label: arm64
             c_compiler: msvc
 
     env:
@@ -71,7 +85,7 @@ jobs:
       - name: 'Upload Package'
         uses: actions/upload-artifact@v6
         with:
-          name: reckon-package-${{ matrix.os_label }}
+          name: reckon-package-${{ matrix.os_label }}-${{ matrix.arch_label }}
           path: |
             build/dist/*.deb
             build/dist/*.exe

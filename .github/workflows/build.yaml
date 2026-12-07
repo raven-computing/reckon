@@ -5,57 +5,107 @@ on:
 
 jobs:
   build:
-    name: '${{ matrix.os_label }}, ${{ matrix.c_compiler_label }}, ${{ matrix.build_type }}'
+    name: '${{ matrix.os_label }} (${{ matrix.arch_label }}), ${{ matrix.c_compiler_label }}, ${{ matrix.build_type }}'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Linux (GCC)
+          # Linux x86_64 (GCC)
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Release
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Debug
 
-          # Linux (Clang)
+          # Linux x86_64 (Clang)
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: clang
             c_compiler_label: Clang
             build_type: Release
           - os: ubuntu-latest
             os_label: Linux
+            arch_label: x86_64
             c_compiler: clang
             c_compiler_label: Clang
             build_type: Debug
 
-          # Windows (MSVC)
+          # Linux arm64 (GCC)
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: gcc
+            c_compiler_label: GCC
+            build_type: Release
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: gcc
+            c_compiler_label: GCC
+            build_type: Debug
+
+          # Linux arm64 (Clang)
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: clang
+            c_compiler_label: Clang
+            build_type: Release
+          - os: ubuntu-24.04-arm
+            os_label: Linux
+            arch_label: arm64
+            c_compiler: clang
+            c_compiler_label: Clang
+            build_type: Debug
+
+          # Windows x86_64 (MSVC)
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: msvc
             c_compiler_label: MSVC
             build_type: Release
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: msvc
             c_compiler_label: MSVC
             build_type: Debug
 
-          # Windows (GCC/MSYS2)
+          # Windows arm64 (MSVC)
+          - os: windows-11-arm
+            os_label: Windows
+            arch_label: arm64
+            c_compiler: msvc
+            c_compiler_label: MSVC
+            build_type: Release
+          - os: windows-11-arm
+            os_label: Windows
+            arch_label: arm64
+            c_compiler: msvc
+            c_compiler_label: MSVC
+            build_type: Debug
+
+          # Windows x86_64 (GCC/MSYS2)
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Release
           - os: windows-latest
             os_label: Windows
+            arch_label: x86_64
             c_compiler: gcc
             c_compiler_label: GCC
             build_type: Debug
@@ -110,7 +160,7 @@ jobs:
       - name: 'Upload Build Artifacts'
         uses: actions/upload-artifact@v6
         with:
-          name: reckon-build-${{ matrix.os_label }}-${{ matrix.c_compiler_label }}-${{ matrix.build_type }}
+          name: reckon-build-${{ matrix.os_label }}-${{ matrix.arch_label }}-${{ matrix.c_compiler_label }}-${{ matrix.build_type }}
           path: build/
           if-no-files-found: error
           retention-days: 1
