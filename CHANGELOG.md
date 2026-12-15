@@ -1,3 +1,13 @@
+#### 1.11.0
+* Added getSortMetricValue() function.
+* Added --include-format and --exclude-format CLI options for include and exclude format filtering. [[Issue#13]](https://github.com/raven-computing/reckon/issues/13)
+* Added sorting functionality for result sets by specified metrics, including the RcnSortOption enum and RcnStatOptions.sortBy library option, and added the --sort option to scount. Sorting is enabled by default and can be disabled with --sort OFF. [[Issue#69]](https://github.com/raven-computing/reckon/issues/69)
+* Added support for CUDA format. [[Issue#98]](https://github.com/raven-computing/reckon/issues/98)
+* Added support for Protocol Buffer format. [[Issue#96]](https://github.com/raven-computing/reckon/issues/96)
+* Added arm64 support for Linux and Windows builds.
+* Fixed wrong LOC total N/A display when files have no LLC. [[Issue#102]](https://github.com/raven-computing/reckon/issues/102)
+* See [full changelog](https://github.com/raven-computing/reckon/compare/v1.10.1...v1.11.0)
+
 #### 1.10.1
 * Improved performance by replacing chunking with atomic work distribution.
 * Renamed shouldAbortRange() to shouldThreadAbort() in internal threading.h header.
