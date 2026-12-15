@@ -13,7 +13,7 @@ Reckon provides:
 
 ## Installation
 
-Precompiled binaries are being provided for all supported platforms. Please check the [Release Page](https://github.com/raven-computing/reckon/releases) to download the package of your choice.
+Precompiled binaries (*x86_64* and *arm64*) are being provided for all supported platforms. Please check the [Release Page](https://github.com/raven-computing/reckon/releases) to download the package of your choice.
 
 Please note that we only provide builds for the `scount` command-line application. If you want to use `libreckon` in your project, you must use the sources directly or create your own builds.
 
