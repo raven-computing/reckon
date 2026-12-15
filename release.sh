@@ -164,6 +164,7 @@ function write_version() {
   echo -n "$NEW_VERSION" > "$FILE_VERSION";
   sed -i -e "s/VERSION ${VERSION_BASE}/VERSION ${NEW_VERSION_BASE}/" "CMakeLists.txt" || exit 1;
   sed -i -e "s/\x22${VERSION}\x22/\x22${NEW_VERSION}\x22/" "docs/Doxyfile" || exit 1;
+  sed -i -e "s/version=${VERSION}/version=${NEW_VERSION}/" "docs/fathom.cfg" || exit 1;
 }
 
 function commit_release_candidate() {
