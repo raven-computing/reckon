@@ -12,7 +12,7 @@ To use `libreckon` in your own project, add the sources to your build as a depen
 
 ## Compatibility
 
-Reckon supports the following platforms:
+Reckon supports the following platforms, on *x86_64* and *arm64* architectures:
 * Debian-based GNU/Linux distributions
 * Windows
 
