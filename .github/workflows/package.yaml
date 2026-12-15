@@ -46,7 +46,7 @@ jobs:
 
           # Linux arm64 (GCC)
           - os: ubuntu-22.04-arm
-            os_label: Linux-arm64
+            os_label: Linux
             arch_label: arm64
             c_compiler: gcc
 
@@ -58,7 +58,7 @@ jobs:
 
           # Windows arm64 (MSVC)
           - os: windows-11-arm
-            os_label: Windows-arm64
+            os_label: Windows
             arch_label: arm64
             c_compiler: msvc
 
